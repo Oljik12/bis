@@ -1,0 +1,28 @@
+{% load i18n market_extras %}
+{# Карточка товара. Вошедший видит карточку и ссылку на страницу товара, #}
+{# гость — размытую карточку, при наведении появляется «Войдите, чтобы купить». #}
+<article class="card{% if not user.is_authenticated %} is-locked{% endif %}">
+    <a class="card-link" href="{% if user.is_authenticated %}{% url 'item_detail' item.id %}{% else %}{% url 'login' %}?next={% url 'item_detail' item.id %}{% endif %}">
+        <div class="card-blur">
+            <!-- Картинка товара или картинка категории (локальный файл из static/) -->
+            <div class="card-media">
+                <img src="{% item_image item %}" alt="{{ item.title }}" loading="lazy">
+                <span class="badge badge-category">{% trans item.category.name %}</span>
+                {% if user.is_authenticated and user == item.seller %}
+                    <span class="badge badge-status">{% trans "Your listing" %}</span>
+                {% endif %}
+            </div>
+
+            <div class="card-body">
+                <h3 class="card-title">{{ item.title }}</h3>
+                <p class="card-price">{{ item.price|floatformat:"0g" }} <small>KZT</small></p>
+
+                <div class="card-meta">
+                    <div>{% trans "Seller" %}: <strong>{{ item.seller.display_name }}</strong></div>
+                    <div>{{ item.created_at|date:"d M Y" }}</div>
+                </div>
+            </div>
+        </div>
+        {% if not user.is_authenticated %}<span class="locked-hint">{% trans "Log in to buy" %}</span>{% endif %}
+    </a>
+</article>

@@ -1,0 +1,50 @@
+{% extends 'marketplace/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Post a New Item" %} — Student Marketplace{% endblock %}
+
+{% block content %}
+<div class="form-card form-card-wide">
+    <h2>{% trans "Post a New Item" %}</h2>
+
+    <form method="POST" novalidate>
+        {% csrf_token %}
+
+        <!-- Общие ошибки формы (например, уже 10 активных объявлений) -->
+        {% if form.non_field_errors %}
+            <div class="alert alert-error">
+                <div>
+                    {% for error in form.non_field_errors %}
+                        <div>{{ error }}</div>
+                    {% endfor %}
+                </div>
+            </div>
+        {% endif %}
+
+        <!-- Основное: название, цена, категория -->
+        {% include 'marketplace/_field.html' with field=form.title %}
+        <div class="field-row">
+            {% include 'marketplace/_field.html' with field=form.price %}
+            {% include 'marketplace/_field.html' with field=form.category %}
+        </div>
+
+        <!-- Описание и характеристики — обязательные -->
+        <h3 class="form-section">{% trans "Description and specifications" %}</h3>
+        {% include 'marketplace/_field.html' with field=form.description %}
+        <div class="field-row">
+            {% include 'marketplace/_field.html' with field=form.condition %}
+            {% include 'marketplace/_field.html' with field=form.weight_kg %}
+        </div>
+        <div class="field-row field-row-3">
+            {% include 'marketplace/_field.html' with field=form.length_cm %}
+            {% include 'marketplace/_field.html' with field=form.width_cm %}
+            {% include 'marketplace/_field.html' with field=form.height_cm %}
+        </div>
+
+        {% include 'marketplace/_field.html' with field=form.image_url %}
+
+        <button type="submit" class="btn btn-primary btn-lg btn-block">{% trans "Submit Listing" %}</button>
+        <a href="{% url 'item_list' %}" class="btn btn-outline btn-block">{% trans "Cancel" %}</a>
+    </form>
+</div>
+{% endblock %}

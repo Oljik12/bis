@@ -1,0 +1,25 @@
+{% extends 'marketplace/base.html' %}
+{% load i18n %}
+
+{% block title %}{% trans "Login" %} — Student Marketplace{% endblock %}
+
+{% block content %}
+<div class="form-card">
+    <h2>{% trans "Sign In" %}</h2>
+    <p class="form-lead">{% trans "Enter your phone number and we will send you a code." %}</p>
+
+    <form method="POST" novalidate>
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ next }}">
+        {% include 'marketplace/_form_fields.html' %}
+        <button type="submit" class="btn btn-primary btn-lg btn-block">{% trans "Get code" %}</button>
+    </form>
+
+    <hr class="form-divider">
+
+    <p class="form-footer">
+        {% trans "Don't have an account?" %}
+        <a href="{% url 'register' %}">{% trans "Register" %}</a>
+    </p>
+</div>
+{% endblock %}
