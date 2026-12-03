@@ -266,8 +266,8 @@ msgstr "Бұл көшеде беру пункті жоқ."
 msgid "Pick up here"
 msgstr "Осы жерден аламын"
 
-msgid "Student ID"
-msgstr "Студенттік билет нөмірі"
+msgid "Phone"
+msgstr "Телефон"
 
 msgid "not chosen"
 msgstr "таңдалмаған"
@@ -292,13 +292,6 @@ msgstr "Шығару сомасы, ₸"
 
 msgid "Withdraw"
 msgstr "Шығару"
-
-msgid ""
-"This is a study prototype, so no real money moves. One operation: from 100 "
-"to 500,000 ₸."
-msgstr ""
-"Бұл оқу прототипі, нақты ақша есептен шығарылмайды. Бір операцияда 100-ден "
-"500 000 ₸-ге дейін."
 
 msgid "Balance history"
 msgstr "Баланс тарихы"
@@ -415,9 +408,8 @@ msgstr "Сома 100-ден 500 000 ₸-ге дейін болуы керек."
 msgid "Balance topped up by %(amount)s ₸."
 msgstr "Баланс %(amount)s ₸-ге толтырылды."
 
-#, python-format
-msgid "%(amount)s ₸ withdrawn from your balance."
-msgstr "Баланстан %(amount)s ₸ шығарылды."
+msgid "Sent"
+msgstr "Жіберілді"
 
 msgid "Your review is published."
 msgstr "Пікір жарияланды."
@@ -446,6 +438,9 @@ msgstr "Нөмірді +7 701 123 45 67 форматында енгізіңіз.
 
 msgid "Your name"
 msgstr "Атыңыз"
+
+msgid "Student ID"
+msgstr "Студенттік билет нөмірі"
 
 msgid "User with this Student ID already exists."
 msgstr "Мұндай Student ID бар пайдаланушы бар."

@@ -254,10 +254,11 @@ def wallet_operation(request, kind):
             messages.success(request, _('Balance topped up by %(amount)s ₸.') % {'amount': f'{amount:,.0f}'})
         else:
             withdraw(request.user, amount)
-            messages.success(request, _('%(amount)s ₸ withdrawn from your balance.') % {'amount': f'{amount:,.0f}'})
+            messages.success(request, _('Sent'))
     except WalletError as exc:
         messages.error(request, _(str(exc)))
-    return redirect(reverse('profile') + '#wallet')
+    # Без якоря: страница откроется сверху, и сообщение будет видно сразу.
+    return redirect('profile')
 
 
 def seller_reviews(request, username):

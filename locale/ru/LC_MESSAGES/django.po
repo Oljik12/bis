@@ -265,8 +265,8 @@ msgstr "На этой улице пунктов нет."
 msgid "Pick up here"
 msgstr "Забирать здесь"
 
-msgid "Student ID"
-msgstr "Номер студенческого"
+msgid "Phone"
+msgstr "Телефон"
 
 msgid "not chosen"
 msgstr "не выбран"
@@ -291,13 +291,6 @@ msgstr "Сумма вывода, ₸"
 
 msgid "Withdraw"
 msgstr "Вывести"
-
-msgid ""
-"This is a study prototype, so no real money moves. One operation: from 100 "
-"to 500,000 ₸."
-msgstr ""
-"Это учебный прототип, настоящие деньги не списываются. За одну операцию "
-"можно от 100 до 500 000 ₸."
 
 msgid "Balance history"
 msgstr "История баланса"
@@ -414,9 +407,8 @@ msgstr "Сумма должна быть от 100 до 500 000 ₸."
 msgid "Balance topped up by %(amount)s ₸."
 msgstr "Баланс пополнен на %(amount)s ₸."
 
-#, python-format
-msgid "%(amount)s ₸ withdrawn from your balance."
-msgstr "С баланса выведено %(amount)s ₸."
+msgid "Sent"
+msgstr "Отправлено"
 
 msgid "Your review is published."
 msgstr "Отзыв опубликован."
@@ -445,6 +437,9 @@ msgstr "Введите номер в формате +7 701 123 45 67."
 
 msgid "Your name"
 msgstr "Ваше имя"
+
+msgid "Student ID"
+msgstr "Номер студенческого"
 
 msgid "User with this Student ID already exists."
 msgstr "Пользователь с таким Student ID уже существует."

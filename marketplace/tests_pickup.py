@@ -13,7 +13,7 @@ class PickupPointTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user(username='buyer', password=PASSWORD,
                                              phone='+77010000011', first_name='Dana')
-        self.point = PickupPoint.objects.get(address='ул. Ясеневая, 14')
+        self.point = PickupPoint.objects.get(address='ул. Толе би, 59')
 
     def test_migration_creates_ten_points(self):
         self.assertEqual(PickupPoint.objects.count(), 10)
@@ -22,19 +22,19 @@ class PickupPointTests(TestCase):
         response = self.client.get(reverse('pickup_points'))
         self.assertEqual(response.status_code, 200)
         self.assertEqual(len(response.context['points']), 10)
-        self.assertContains(response, 'пр. Студенческий, 45')
+        self.assertContains(response, 'пр. Абая, 44')
 
     def test_user_choice_is_saved_and_shown_in_header(self):
         self.client.force_login(self.user)
         response = self.client.post(reverse('pickup_points'), {'point': self.point.pk}, follow=True)
         self.user.refresh_from_db()
         self.assertEqual(self.user.pickup_point, self.point)
-        self.assertContains(response, 'class="pickup-text">ул. Ясеневая, 14<')
+        self.assertContains(response, 'class="pickup-text">ул. Толе би, 59<')
 
     def test_guest_choice_is_kept_in_session(self):
         response = self.client.post(reverse('pickup_points'), {'point': self.point.pk}, follow=True)
         self.assertEqual(self.client.session[SESSION_KEY], self.point.pk)
-        self.assertContains(response, 'ул. Ясеневая, 14')
+        self.assertContains(response, 'ул. Толе би, 59')
 
     def test_guest_choice_moves_to_profile_after_login(self):
         self.client.post(reverse('pickup_points'), {'point': self.point.pk})
@@ -75,7 +75,7 @@ class PickupPointTests(TestCase):
         self.client.force_login(self.user)
         response = self.client.get(reverse('item_detail', args=[item.pk]))
         self.assertContains(response, 'class="delivery-line"')
-        self.assertContains(response, 'ул. Ясеневая, 14')
+        self.assertContains(response, 'ул. Толе би, 59')
 
 
 class HeaderTests(TestCase):
@@ -102,3 +102,29 @@ class HeaderTests(TestCase):
         response = self.client.post(reverse('set_language'), {'language': 'ru', 'next': '/'}, follow=True)
         self.assertContains(response, 'class="lang-option is-active" title="Русский"')
         self.assertContains(response, 'Выберите пункт выдачи')
+
+
+class ProfilePageTests(TestCase):
+    def setUp(self):
+        self.user = User.objects.create_user(username='u_prof', password=PASSWORD, phone='+77010000014',
+                                             first_name='Dias', student_id='24B000001')
+        self.client.force_login(self.user)
+
+    def test_profile_hides_student_id_and_prototype_note(self):
+        response = self.client.get(reverse('profile'))
+        self.assertNotContains(response, '24B000001')
+        self.assertNotContains(response, 'prototype')
+        self.assertContains(response, 'class="profile-facts"')
+
+    def test_withdraw_just_lowers_balance_and_says_sent(self):
+        response = self.client.post(reverse('wallet', args=['withdraw']), {'withdraw-amount': '2500'}, follow=True)
+        self.user.refresh_from_db()
+        self.assertEqual(self.user.balance, 7500)
+        self.assertContains(response, 'alert-success')
+        self.assertContains(response, '>Sent<')
+
+    def test_points_are_in_almaty(self):
+        addresses = list(PickupPoint.objects.values_list('address', flat=True))
+        self.assertEqual(len(addresses), 10)
+        self.assertIn('пр. Абая, 44', addresses)
+        self.assertNotIn('ул. Ясеневая, 14', addresses)

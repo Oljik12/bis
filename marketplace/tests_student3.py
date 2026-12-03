@@ -270,7 +270,7 @@ class ProfileTests(TestCase):
         self.client.login(username='seller_p', password=PASSWORD)
         r = self.client.get(reverse('profile'))
         self.assertContains(r, '+7 701 000 00 11')
-        self.assertContains(r, '24B200001')
+        self.assertNotContains(r, '24B200001')  # номер студенческого больше не показываем
         self.assertEqual(r.context['active_listings'], [self.selling])
         self.assertEqual(list(r.context['sold_listings']), [self.sold])
         self.assertContains(r, 'Dias')                                          # покупатель проданного

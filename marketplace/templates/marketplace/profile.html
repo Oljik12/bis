@@ -9,13 +9,18 @@
     <span class="avatar avatar-lg" style="--hue: {{ profile_user.avatar_hue }}">{{ profile_user.initials }}</span>
     <div class="profile-info">
         <h1>{{ profile_user.get_full_name|default:profile_user.display_name }}</h1>
-        <div class="kv">
-            <span>{{ phone_display|default:"—" }}</span>
-            {% if profile_user.student_id %}<span>{% trans "Student ID" %}: {{ profile_user.student_id }}</span>{% endif %}
-            <a href="{% url 'pickup_points' %}">{% trans "Pickup point" %}: {% if profile_user.pickup_point %}{{ profile_user.pickup_point.address }}{% else %}{% trans "not chosen" %}{% endif %}</a>
-            <span>{% trans "On the site since" %} {{ profile_user.date_joined|date:"d.m.Y" }}</span>
-            <a href="{% url 'seller_reviews' profile_user.username %}">{% trans "Reviews" %}{% if rating.n %}: ★ {{ rating.avg|floatformat:1 }} ({{ rating.n }}){% endif %}</a>
-        </div>
+        <!-- Данные профиля: каждое на своей строке -->
+        <dl class="profile-facts">
+            <dt>{% trans "Phone" %}</dt>
+            <dd>{{ phone_display|default:"—" }}</dd>
+            <dt>{% trans "Pickup point" %}</dt>
+            <dd>{% if profile_user.pickup_point %}{{ profile_user.pickup_point.address }}{% else %}{% trans "not chosen" %}{% endif %}
+                · <a href="{% url 'pickup_points' %}">{% trans "Change" %}</a></dd>
+            <dt>{% trans "On the site since" %}</dt>
+            <dd>{{ profile_user.date_joined|date:"d.m.Y" }}</dd>
+            <dt>{% trans "Reviews" %}</dt>
+            <dd><a href="{% url 'seller_reviews' profile_user.username %}">{% if rating.n %}★ {{ rating.avg|floatformat:1 }} ({{ rating.n }}){% else %}{% trans "No reviews yet." %}{% endif %}</a></dd>
+        </dl>
     </div>
 </section>
 
@@ -49,7 +54,6 @@
             <button type="submit" class="btn btn-outline">{% trans "Withdraw" %}</button>
         </form>
     </div>
-    <p class="field-help">{% trans "This is a study prototype, so no real money moves. One operation: from 100 to 500,000 ₸." %}</p>
 
     {% if operations %}
         <h3 class="panel-subtitle">{% trans "Balance history" %}</h3>
