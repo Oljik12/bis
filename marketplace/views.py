@@ -6,6 +6,7 @@ from django.contrib.auth.decorators import login_required
 from django.db.models import Avg, Count, Q
 from django.shortcuts import get_object_or_404, redirect, render
 from django.urls import reverse
+from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 from django.utils.translation import gettext as _
 from django.views.decorators.http import require_POST
@@ -14,7 +15,8 @@ from . import phone_auth
 from .filters import ItemFilterForm
 from .forms import (CodeForm, ItemListingForm, PhoneLoginForm, PhoneRegisterForm, ReviewForm,
                     WalletForm)
-from .models import Category, ItemListing, Review, User
+from .context_processors import SESSION_KEY as PICKUP_SESSION_KEY, get_pickup_point
+from .models import Category, ItemListing, PickupPoint, Review, User
 from .services import (PurchaseError, ReviewError, WalletError, deposit, leave_review,
                        purchase_listing, reviewable_purchases, withdraw)
 
@@ -31,6 +33,44 @@ def _safe_next(request, default='item_list'):
 def _active_items():
     return (ItemListing.objects.filter(status='Active')
             .select_related('seller', 'category'))
+
+
+# ---------------------------------------------------------------------------
+# Пункт выдачи
+# ---------------------------------------------------------------------------
+
+def _keep_guest_pickup(request, user):
+    """Пункт, выбранный до входа, переходит в профиль, если там ещё пусто."""
+    point_id = request.session.pop(PICKUP_SESSION_KEY, None)
+    if point_id and user.pickup_point_id is None:
+        user.pickup_point = PickupPoint.objects.filter(pk=point_id).first()
+        user.save(update_fields=['pickup_point'])
+
+
+def pickup_points(request):
+    """Список пунктов выдачи. Выбор сохраняется в профиле, у гостя в сессии."""
+    current = get_pickup_point(request)
+    if request.method == 'POST':
+        point = PickupPoint.objects.filter(pk=request.POST.get('point')).first()
+        if point is None:
+            messages.error(request, _('Choose a pickup point from the list.'))
+            return redirect('pickup_points')
+        if request.user.is_authenticated:
+            request.user.pickup_point = point
+            request.user.save(update_fields=['pickup_point'])
+        else:
+            request.session[PICKUP_SESSION_KEY] = point.pk
+        messages.success(request, _('Pickup point: %(address)s') % {'address': point.address})
+        return redirect(_safe_next(request))
+    now = timezone.localtime().time()
+    points = list(PickupPoint.objects.all())
+    for point in points:
+        point.is_open = point.opens <= now < point.closes
+    return render(request, 'marketplace/pickup_points.html', {
+        'points': points,
+        'current': current,
+        'next': request.GET.get('next', ''),
+    })
 
 
 # ---------------------------------------------------------------------------
@@ -338,6 +378,7 @@ def verify_phone(request):
                             first_name=payload['first_name'], student_id=payload['student_id'])
                 user.set_unusable_password()
                 user.save()
+                _keep_guest_pickup(request, user)
                 login(request, user, backend='django.contrib.auth.backends.ModelBackend')
                 messages.success(request, _('Welcome, %(name)s! You have 10,000 ₸ on your balance.')
                                  % {'name': user.display_name})
@@ -346,6 +387,7 @@ def verify_phone(request):
             if user is None:
                 messages.error(request, _('No account with this phone number. Register first.'))
                 return redirect('register')
+            _keep_guest_pickup(request, user)
             login(request, user, backend='django.contrib.auth.backends.ModelBackend')
             return redirect(data['payload'].get('next') or reverse('item_list'))
 

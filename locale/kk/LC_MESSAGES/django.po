@@ -29,14 +29,14 @@ msgstr "Жариялау"
 msgid "Cancel"
 msgstr "Болдырмау"
 
+msgid "Pickup point"
+msgstr "Беру пункті"
+
+msgid "Choose a pickup point"
+msgstr "Беру пунктін таңдаңыз"
+
 msgid "Toggle navigation"
 msgstr "Мәзір"
-
-msgid "Home"
-msgstr "Басты бет"
-
-msgid "Profile"
-msgstr "Профиль"
 
 msgid "Add Item"
 msgstr "Тауар қосу"
@@ -44,8 +44,17 @@ msgstr "Тауар қосу"
 msgid "Language"
 msgstr "Тіл"
 
+msgid "Dark mode"
+msgstr "Қараңғы режим"
+
 msgid "Balance"
 msgstr "Баланс"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Top up or withdraw"
+msgstr "Толтыру немесе шығару"
 
 msgid "Logout"
 msgstr "Шығу"
@@ -58,6 +67,31 @@ msgstr "Тіркелу"
 
 msgid "Close"
 msgstr "Жабу"
+
+msgid "Buy and sell within the university"
+msgstr "Университет ішінде сатып алыңыз және сатыңыз"
+
+msgid "Search listings"
+msgstr "Хабарландырулардан іздеу"
+
+msgid "Search"
+msgstr "Іздеу"
+
+msgid "New listings"
+msgstr "Жаңа хабарландырулар"
+
+msgid "All"
+msgstr "Барлығы"
+
+msgid "No listings yet."
+msgstr "Әзірге хабарландыру жоқ."
+
+#, python-format
+msgid "Under %(limit)s ₸"
+msgstr "%(limit)s ₸-ге дейін"
+
+msgid "Home"
+msgstr "Басты бет"
 
 msgid "Sold"
 msgstr "Сатылды"
@@ -85,6 +119,15 @@ msgstr "Бұл тауарды сатып аласыз ба?"
 
 msgid "Buy Now"
 msgstr "Сатып алу"
+
+msgid "Not chosen yet"
+msgstr "Әлі таңдалмаған"
+
+msgid "Change"
+msgstr "Өзгерту"
+
+msgid "Choose"
+msgstr "Таңдау"
 
 msgid "No reviews yet."
 msgstr "Әзірге пікір жоқ."
@@ -136,9 +179,6 @@ msgid "Textbooks, electronics and things for the dorm from other students."
 msgstr ""
 "Басқа студенттерден оқулықтар, техника және жатақханаға арналған заттар."
 
-msgid "Search"
-msgstr "Іздеу"
-
 msgid "What are you looking for?"
 msgstr "Не іздеп жүрсіз?"
 
@@ -181,9 +221,6 @@ msgstr "Ештеңе табылмады."
 msgid "Try changing your search keywords or reset the filter."
 msgstr "Сұранысты өзгертіңіз немесе сүзгіні тазалаңыз."
 
-msgid "No listings yet."
-msgstr "Әзірге хабарландыру жоқ."
-
 msgid "Buy and sell <span>on campus</span> in a few clicks"
 msgstr "<span>Кампуста</span> сатып алыңыз және сатыңыз"
 
@@ -199,8 +236,41 @@ msgstr "Кодты алу"
 msgid "Don't have an account?"
 msgstr "Аккаунтыңыз жоқ па?"
 
+msgid ""
+"Pick where you will collect your purchases. You can change it at any time."
+msgstr ""
+"Сатып алған заттарды қай жерден алатыныңызды таңдаңыз. Оны кез келген "
+"уақытта өзгертуге болады."
+
+msgid "Search by street"
+msgstr "Көше бойынша іздеу"
+
+msgid "Pickup points"
+msgstr "Беру пункттері"
+
+msgid "Daily"
+msgstr "Күн сайын"
+
+msgid "Open now"
+msgstr "Қазір ашық"
+
+msgid "Closed now"
+msgstr "Қазір жабық"
+
+msgid "Current"
+msgstr "Қазіргі"
+
+msgid "No pickup points on this street."
+msgstr "Бұл көшеде беру пункті жоқ."
+
+msgid "Pick up here"
+msgstr "Осы жерден аламын"
+
 msgid "Student ID"
 msgstr "Студенттік билет нөмірі"
+
+msgid "not chosen"
+msgstr "таңдалмаған"
 
 msgid "On the site since"
 msgstr "Сайтта"
@@ -311,6 +381,13 @@ msgstr "Нөмірді өзгерту"
 #, python-format
 msgid "Enter the code for <strong>%(phone)s</strong>."
 msgstr "<strong>%(phone)s</strong> нөміріне арналған кодты енгізіңіз."
+
+msgid "Choose a pickup point from the list."
+msgstr "Тізімнен беру пунктін таңдаңыз."
+
+#, python-format
+msgid "Pickup point: %(address)s"
+msgstr "Беру пункті: %(address)s"
 
 #, python-format
 msgid "Your listing \"%(title)s\" is now live."

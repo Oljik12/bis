@@ -8,6 +8,7 @@ urlpatterns = [
     path('items/<int:item_id>/sold/', views.mark_as_sold, name='mark_as_sold'),
     path('items/<int:item_id>/buy/', views.buy_item, name='buy_item'),
     path('profile/', views.profile, name='profile'),
+    path('pickup/', views.pickup_points, name='pickup_points'),  # выбор пункта выдачи
     path('wallet/<str:kind>/', views.wallet_operation, name='wallet'),  # deposit | withdraw
     path('sellers/<str:username>/reviews/', views.seller_reviews, name='seller_reviews'),
     path('register/', views.register_view, name='register'),

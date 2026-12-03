@@ -5,6 +5,19 @@ from django.core.exceptions import ValidationError
 from django.core.validators import MinValueValidator, MaxValueValidator
 
 
+class PickupPoint(models.Model):
+    """Пункт выдачи заказов. Адреса вымышленные, их создаёт миграция 0006."""
+    address = models.CharField(max_length=120, unique=True)
+    opens = models.TimeField()
+    closes = models.TimeField()
+
+    class Meta:
+        ordering = ['id']
+
+    def __str__(self):
+        return self.address
+
+
 class User(AbstractUser):
     student_id = models.CharField(max_length=20, unique=True, null=True, blank=True)
     role = models.CharField(max_length=20, default='Student')
@@ -12,11 +25,25 @@ class User(AbstractUser):
     balance = models.DecimalField(max_digits=12, decimal_places=2, default=10000)
     # Номер телефона в формате +7XXXXXXXXXX — по нему регистрируются и входят.
     phone = models.CharField(max_length=16, unique=True, null=True, blank=True)
+    # Выбранный пункт выдачи. Если пункт удалят, у пользователя просто сбросится выбор.
+    pickup_point = models.ForeignKey(PickupPoint, on_delete=models.SET_NULL, null=True, blank=True,
+                                     related_name='users')
 
     @property
     def display_name(self):
         """Имя для показа на сайте: имя пользователя, иначе логин."""
         return self.first_name or self.username
+
+    @property
+    def initials(self):
+        """Одна-две буквы для аватара."""
+        parts = (self.first_name or self.username).split()
+        return ''.join(p[0] for p in parts[:2]).upper() or '?'
+
+    @property
+    def avatar_hue(self):
+        """Оттенок аватара: у каждого пользователя свой, но постоянный."""
+        return (self.pk or 0) * 47 % 360
 
     def __str__(self):
         return self.username

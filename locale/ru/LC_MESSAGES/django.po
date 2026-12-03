@@ -29,14 +29,14 @@ msgstr "Опубликовать"
 msgid "Cancel"
 msgstr "Отмена"
 
+msgid "Pickup point"
+msgstr "Пункт выдачи"
+
+msgid "Choose a pickup point"
+msgstr "Выберите пункт выдачи"
+
 msgid "Toggle navigation"
 msgstr "Меню"
-
-msgid "Home"
-msgstr "Главная"
-
-msgid "Profile"
-msgstr "Профиль"
 
 msgid "Add Item"
 msgstr "Добавить товар"
@@ -44,8 +44,17 @@ msgstr "Добавить товар"
 msgid "Language"
 msgstr "Язык"
 
+msgid "Dark mode"
+msgstr "Тёмная тема"
+
 msgid "Balance"
 msgstr "Баланс"
+
+msgid "Profile"
+msgstr "Профиль"
+
+msgid "Top up or withdraw"
+msgstr "Пополнить или вывести"
 
 msgid "Logout"
 msgstr "Выйти"
@@ -58,6 +67,31 @@ msgstr "Регистрация"
 
 msgid "Close"
 msgstr "Закрыть"
+
+msgid "Buy and sell within the university"
+msgstr "Покупайте и продавайте внутри университета"
+
+msgid "Search listings"
+msgstr "Поиск по объявлениям"
+
+msgid "Search"
+msgstr "Найти"
+
+msgid "New listings"
+msgstr "Новые объявления"
+
+msgid "All"
+msgstr "Все"
+
+msgid "No listings yet."
+msgstr "Объявлений пока нет."
+
+#, python-format
+msgid "Under %(limit)s ₸"
+msgstr "До %(limit)s ₸"
+
+msgid "Home"
+msgstr "Главная"
 
 msgid "Sold"
 msgstr "Продано"
@@ -86,6 +120,15 @@ msgstr "Купить этот товар?"
 
 msgid "Buy Now"
 msgstr "Купить"
+
+msgid "Not chosen yet"
+msgstr "Пока не выбран"
+
+msgid "Change"
+msgstr "Изменить"
+
+msgid "Choose"
+msgstr "Выбрать"
 
 msgid "No reviews yet."
 msgstr "Отзывов пока нет."
@@ -136,9 +179,6 @@ msgstr "Для студентов КБТУ"
 msgid "Textbooks, electronics and things for the dorm from other students."
 msgstr "Учебники, техника и вещи для общежития от других студентов."
 
-msgid "Search"
-msgstr "Найти"
-
 msgid "What are you looking for?"
 msgstr "Что вы ищете?"
 
@@ -181,9 +221,6 @@ msgstr "Ничего не найдено."
 msgid "Try changing your search keywords or reset the filter."
 msgstr "Измените запрос или сбросьте фильтры."
 
-msgid "No listings yet."
-msgstr "Объявлений пока нет."
-
 msgid "Buy and sell <span>on campus</span> in a few clicks"
 msgstr "Покупайте и продавайте <span>в кампусе</span>"
 
@@ -199,8 +236,40 @@ msgstr "Получить код"
 msgid "Don't have an account?"
 msgstr "Нет аккаунта?"
 
+msgid ""
+"Pick where you will collect your purchases. You can change it at any time."
+msgstr ""
+"Выберите, где будете забирать покупки. Пункт можно поменять в любой момент."
+
+msgid "Search by street"
+msgstr "Поиск по улице"
+
+msgid "Pickup points"
+msgstr "Пункты выдачи"
+
+msgid "Daily"
+msgstr "Ежедневно"
+
+msgid "Open now"
+msgstr "Сейчас открыт"
+
+msgid "Closed now"
+msgstr "Сейчас закрыт"
+
+msgid "Current"
+msgstr "Текущий"
+
+msgid "No pickup points on this street."
+msgstr "На этой улице пунктов нет."
+
+msgid "Pick up here"
+msgstr "Забирать здесь"
+
 msgid "Student ID"
 msgstr "Номер студенческого"
+
+msgid "not chosen"
+msgstr "не выбран"
 
 msgid "On the site since"
 msgstr "На сайте с"
@@ -311,6 +380,13 @@ msgstr "Изменить номер"
 #, python-format
 msgid "Enter the code for <strong>%(phone)s</strong>."
 msgstr "Введите код для номера <strong>%(phone)s</strong>."
+
+msgid "Choose a pickup point from the list."
+msgstr "Выберите пункт выдачи из списка."
+
+#, python-format
+msgid "Pickup point: %(address)s"
+msgstr "Пункт выдачи: %(address)s"
 
 #, python-format
 msgid "Your listing \"%(title)s\" is now live."
